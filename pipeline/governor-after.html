@@ -34,6 +34,7 @@
   @media print { @page { size:A3 landscape; margin:12mm; } .wrap { max-width:none; padding:0; } .canvas { border:0; } #snd { display:none; } }
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("embed");});</script>
+<style>body.embed #snd{display:block!important} #rp{position:absolute;right:96px;bottom:12px;font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12px;background:#fff;color:#111;border:1px solid #111;padding:4px 10px;cursor:pointer} #rp:hover{background:#111;color:#fff} .canvas{position:relative}</style>
 </head>
 <body>
 <div class="wrap">
@@ -144,6 +145,7 @@ else {
     if(n%2===0){ var f=SCALE[(arpI*3+(arpI%5))%SCALE.length]; arpI++; var o=ac.createOscillator(); o.type='triangle'; o.frequency.value=f; var g=ac.createGain(); env(g,t,.01,.7,.09); o.connect(g); g.connect(master); g.connect(window.__dl); o.start(t); o.stop(t+.8); } }
   function playHit(){ var t=ac.currentTime; var o=ac.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(880,t); o.frequency.linearRampToValueAtTime(1320,t+1.2); var g=ac.createGain(); env(g,t,.4,1.6,.12); o.connect(g); g.connect(master); g.connect(window.__dl); o.start(t); o.stop(t+2.2); }
   var btn=document.getElementById('snd'); btn.addEventListener('click',function(){ ensureAudio(); if(ac.state==='suspended') ac.resume(); soundOn=!soundOn; btn.textContent=soundOn?'Sound on':'Sound off'; btn.classList.toggle('on',soundOn); });
+  var rp=document.createElement('button'); rp.id='rp'; rp.textContent='Replay'; (document.querySelector('.canvas')||document.body).appendChild(rp); rp.addEventListener('click',function(){ k=0; beatN=0; setScene(0); if(!soundOn) btn.click(); });
 }
 window.addEventListener('beforeprint',function(){ setScene(SCENES.length-1); card.setAttribute('class','g hidden'); });
 })();
