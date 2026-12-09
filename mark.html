@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500&display=swap">
+<link rel="stylesheet" href="site.css">
+<title>The mark</title>
+<style>
+  .lead { padding:48px 0 44px; }
+  .item { display:grid; grid-template-columns:200px 1fr; gap:40px; padding:36px 0; border-top:1px solid var(--rule); }
+  .item .n { color:var(--dim); } .item .n b { display:block; color:var(--ink); font-weight:500; margin-bottom:6px; }
+  .item p { max-width:56ch; }
+  .fig { display:flex; gap:40px; align-items:flex-end; flex-wrap:wrap; margin:12px 0 6px; }
+  .fig figure { margin:0; } .fig figcaption { font-size:12px; color:var(--dim); margin-top:6px; }
+  .fig svg { display:block; }
+  .ground { padding:24px; display:inline-block; }
+  .k { stroke:#999; stroke-width:.6; fill:none; } .kt { font-size:9px; fill:#767676; font-family:var(--sans); }
+  .bad { position:relative; } .bad::after { content:"no"; position:absolute; left:0; top:-16px; font-size:12px; color:var(--dim); }
+</style>
+</head>
+<body>
+<nav class="top"><a class="m" href="index.html"><img src="mark.svg" alt="101" width="49" height="34"></a><div class="links"><a href="about.html">About</a><a href="works.html">Works</a></div><span class="est">Graduate Design Award, London, established 2026</span></nav>
+<main class="wrap">
+  <div class="lead"><h1>The mark: a pencil 101, written once, never redrawn.</h1><p class="small" style="margin-top:14px">Standard, 14 October 2026. Eight things a mark must have before it is used.</p></div>
+
+  <section class="item"><div class="n"><b>1 Construction</b>How it is made</div><div>
+    <p>The mark is a fixed drawing, not type. It was written once: two ones with a flag and a foot, a nought that does not quite close, and the first one written a second time over the first. Every stroke is a stored path. The unit is the mark’s height, 100; the mark is 145 wide. The nought is 16 units shorter than the ones.</p>
+    <div class="fig"><figure><svg id="f1" width="360"></svg><figcaption>Bounding box, baseline, and the tops of the three characters, in units of mark height.</figcaption></figure></div>
+  </div></section>
+
+  <section class="item"><div class="n"><b>2 Optical correction</b>What was adjusted</div><div>
+    <p>A pencil line is two lines: a dark one and a lighter second pass beside it, at 60 percent of the width and 45 percent of the ink. That second pass is the only effect in the mark; without it the drawing reads as a felt tip. The main strokes are 3.3 percent of the height; the nought’s stroke is 20 percent lighter than the ones', because a loop looks heavier than a bar at the same weight.</p>
+    <div class="fig"><figure><svg id="f2a" width="200"></svg><figcaption>As used</figcaption></figure><figure><svg id="f2b" width="200"></svg><figcaption>Without the second pass: wrong, for comparison</figcaption></figure></div>
+  </div></section>
+
+  <section class="item"><div class="n"><b>3 Clear space</b>Nothing inside this</div><div>
+    <p>Clear space on every side is half the mark’s height, taken from the bounding box. Nothing else is placed inside it: no type, no rule, no edge of the page.</p>
+    <div class="fig"><figure><svg id="f3" width="360"></svg><figcaption>Dashed line: the clear space, 50 units.</figcaption></figure></div>
+  </div></section>
+
+  <section class="item"><div class="n"><b>4 Minimum size</b>Rendered at real size</div><div>
+    <p>Below 32 pixels the second pass disappears and the mark thins. At 16 and 24 pixels the small version is used: the same paths, the main strokes 40 percent heavier, no second pass. Nothing is used below 16 pixels; the name is set in type instead.</p>
+    <div class="fig" id="f4"></div>
+  </div></section>
+
+  <section class="item"><div class="n"><b>5 Versions</b>Four, no others</div><div>
+    <p>Positive, on white. Reversed, on black: the second pass stays at 45 percent. Single colour, pure black, for print in one ink. On a mid grey the positive version is used. There is no colour version; the award has no colour.</p>
+    <div class="fig" id="f5"></div>
+  </div></section>
+
+  <section class="item"><div class="n"><b>6 Lockup</b>Mark with the name</div><div>
+    <p>The name is set in Archivo, two lines, 15 on 19. The mark’s height equals three lines of the name, 57 pixels; the gap between them is half the mark’s height; the mark’s baseline sits on the name’s second baseline. In the site’s navigation the mark stands alone at 34 pixels and the name is in the page.</p>
+    <div class="fig"><figure><div id="f6" style="display:flex;align-items:flex-end;gap:28px"></div><figcaption>Horizontal lockup, at size.</figcaption></figure></div>
+  </div></section>
+
+  <section class="item"><div class="n"><b>7 Misuse</b>Never</div><div>
+    <p>Not stretched, not rotated, not outlined, not recoloured, not shadowed, not placed over an image, and not written again. A second writing, even with the same pencil, is a different mark. It is also never replaced by a handwriting typeface.</p>
+    <div class="fig" id="f7"></div>
+  </div></section>
+
+  <section class="item"><div class="n"><b>8 One mark</b>This one</div><div>
+    <p>Nine sheets of alternatives preceded this drawing. They are kept as drafts and are not used. The mark is the file mark.svg, and only that file.</p>
+  </div></section>
+</main>
+<footer><span>101 Graduate Design Award, London, 2026</span><span><a href="about.html">About</a> · <a href="works.html">Works</a> · <a href="mark.html">The mark</a></span></footer>
+<script>
+var NS='http://www.w3.org/2000/svg';
+// 原图：viewBox 62 14 282 194。主笔和复线成对；复线 opacity .45
+var P=[
+ ['M75.4,62.1 C80.5,56.3 102.0,19.0 106.5,27.2 C110.9,35.4 102.7,83.1 101.9,111.1 C101.1,139.0 101.7,181.0 101.7,195.0',6.5,'M75.7,61.2 C81.0,55.6 103.0,19.3 107.4,27.8 C111.7,36.2 102.9,83.7 101.9,111.8 C100.8,139.8 101.2,182.0 101.1,196.0',3.9],
+ ['M80.9,193.6 C88.8,193.8 120.6,195.0 128.5,195.2',5.4,'M80.3,194.4 C88.2,194.6 119.7,195.0 127.6,195.1',3.2],
+ ['M233.1,50.2 C238.4,55.5 257.8,68.6 264.9,81.8 C272.0,94.9 277.1,114.0 275.7,129.2 C274.2,144.3 265.8,162.5 256.2,172.6 C246.6,182.7 230.4,191.5 218.0,189.9 C205.5,188.3 188.8,176.3 181.4,163.1 C174.0,149.9 170.6,125.3 173.6,110.7 C176.6,96.1 189.7,85.9 199.6,75.7 C209.5,65.5 227.6,54.0 233.2,49.6',5.1,'M233.7,51.2 C238.8,56.4 257.1,69.8 264.1,82.6 C271.1,95.5 277.1,113.1 275.7,128.3 C274.3,143.4 265.3,163.3 255.7,173.7 C246.1,184.1 230.4,192.6 218.2,190.7 C206.0,188.7 189.6,175.2 182.3,162.0 C175.0,148.9 171.5,126.0 174.3,111.6 C177.0,97.2 189.0,86.1 198.8,75.8 C208.5,65.4 227.2,54.0 232.8,49.7',3.1],
+ ['M310.1,79.4 C313.6,74.3 328.6,41.6 331.1,48.8 C333.6,56.1 328.0,98.2 324.9,122.9 C321.7,147.5 314.4,184.5 312.3,196.9',6.4,'M310.4,80.3 C313.8,75.0 328.3,41.3 330.6,48.5 C332.8,55.7 327.2,98.5 324.1,123.4 C321.0,148.3 313.9,185.5 311.9,197.9',3.8],
+ ['M288.5,198.7 C295.3,198.3 322.6,196.5 329.4,196.1',5.4,'M288.7,199.2 C295.6,198.8 323.4,197.0 330.3,196.6',3.2],
+ ['M109.5,29.2 C108.9,43.2 107.8,85.1 106.0,113.1 C104.2,141.0 100.1,183.0 98.9,197.0',5.3,'M109.9,29.7 C109.4,43.7 108.4,85.5 106.6,113.5 C104.8,141.6 100.2,183.9 98.9,198.0',3.2]
+];
+var VB=[62,14,282,194];
+function el(t,a,parent){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); (parent||document).appendChild(e); return e; }
+// 画标：opts {ink, ghost, wmul, pad}
+function mark(svg, o){
+  o=o||{}; var ink=o.ink||'#2a2a2a', ghost=o.ghost!==false, w=o.wmul||1, pad=o.pad||0;
+  svg.setAttribute('viewBox',(VB[0]-pad)+' '+(VB[1]-pad)+' '+(VB[2]+2*pad)+' '+(VB[3]+2*pad));
+  var g=el('g',{fill:'none',stroke:ink,'stroke-linecap':'round','stroke-linejoin':'round'},svg);
+  P.forEach(function(s){ el('path',{d:s[0],'stroke-width':s[1]*w},g); if(ghost) el('path',{d:s[2],'stroke-width':s[3]*w,opacity:.45},g); });
+  return svg;
+}
+function sized(h,o){ var s=document.createElementNS(NS,'svg'); s.setAttribute('height',h); s.setAttribute('width',Math.round(h*(VB[2]+2*(o&&o.pad||0))/(VB[3]+2*(o&&o.pad||0)))); return mark(s,o); }
+// 1 构造：外框、基线、三顶
+(function(){ var s=document.getElementById('f1'); mark(s,{pad:30}); var u=VB[3]/100;
+  el('rect',{x:VB[0],y:VB[1],width:VB[2],height:VB[3],'class':'k','stroke-dasharray':'3 3'},s);
+  [[VB[1]+VB[3],'baseline 0'],[VB[1],'top 100'],[19.0*u+VB[1],'nought 81']].forEach(function(l,i){ el('line',{x1:VB[0]-24,x2:VB[0]+VB[2]+6,y1:l[0],y2:l[0],'class':'k'},s); var t=el('text',{x:VB[0]+VB[2]+10,y:l[0]+3,'class':'kt'},s); t.textContent=l[1]; });
+  var t=el('text',{x:VB[0],y:VB[1]+VB[3]+16,'class':'kt'},s); t.textContent='width 145'; })();
+// 2 校正
+mark(document.getElementById('f2a')); mark(document.getElementById('f2b'),{ghost:false});
+// 3 留白：50 单位
+(function(){ var s=document.getElementById('f3'); var c=VB[3]/2; mark(s,{pad:c+12});
+  el('rect',{x:VB[0]-c,y:VB[1]-c,width:VB[2]+2*c,height:VB[3]+2*c,'class':'k','stroke-dasharray':'4 3'},s);
+  el('rect',{x:VB[0],y:VB[1],width:VB[2],height:VB[3],'class':'k','stroke-dasharray':'2 2'},s); })();
+// 4 最小尺寸：16、24 用重版；32、48、64 用正常版
+(function(){ var h=document.getElementById('f4'); [[16,true],[24,true],[32,false],[48,false],[64,false]].forEach(function(x){ var f=document.createElement('figure'); f.appendChild(sized(x[0],x[1]?{ghost:false,wmul:1.4}:{})); var c=document.createElement('figcaption'); c.textContent=x[0]+' px'+(x[1]?', small version':''); f.appendChild(c); h.appendChild(f); }); })();
+// 5 版本
+(function(){ var h=document.getElementById('f5'); [['#fff','#2a2a2a','Positive'],['#111','#fff','Reversed'],['#fff','#000','Single colour, black'],['#8a8a8a','#2a2a2a','On mid grey']].forEach(function(v){ var f=document.createElement('figure'); var d=document.createElement('div'); d.className='ground'; d.style.background=v[0]; d.appendChild(sized(80,{ink:v[1]})); f.appendChild(d); var c=document.createElement('figcaption'); c.textContent=v[2]; f.appendChild(c); h.appendChild(f); }); })();
+// 6 锁定：标高 57 = 三行 19；间距 28；基线对第二行
+(function(){ var h=document.getElementById('f6'); h.appendChild(sized(57)); var t=document.createElement('div'); t.style.cssText='font-size:15px;line-height:19px;padding-bottom:19px'; t.innerHTML='Graduate Design<br>Award 2026'; h.appendChild(t); })();
+// 7 禁用
+(function(){ var h=document.getElementById('f7'); var cases=[
+  ['Stretched', function(s){ s.setAttribute('preserveAspectRatio','none'); s.setAttribute('width', Math.round(parseInt(s.getAttribute('width'))*1.5)); }],
+  ['Rotated', function(s){ s.style.transform='rotate(-12deg)'; }],
+  ['Outlined', function(s){ s.querySelectorAll('path').forEach(function(p){ p.setAttribute('stroke','#fff'); p.style.paintOrder='stroke'; p.setAttribute('stroke-width', parseFloat(p.getAttribute('stroke-width'))+3); }); s.style.background='#ddd'; }],
+  ['Recoloured', function(s){ s.querySelectorAll('path').forEach(function(p){ p.setAttribute('stroke','#e8603f'); }); }],
+  ['Shadowed', function(s){ s.style.filter='drop-shadow(3px 4px 3px rgba(0,0,0,.4))'; }],
+  ['Over an image', function(s){ s.style.background='repeating-linear-gradient(45deg,#bbb 0 6px,#eee 6px 12px)'; }],
+  ['Written again', function(s){ s.innerHTML=''; var g=el('g',{fill:'none',stroke:'#2a2a2a','stroke-width':5,'stroke-linecap':'round'},s); ['M90,40 L104,24 L104,196 M86,196 L122,196','M230,42 C280,60 290,150 240,186 C190,210 160,120 200,60 C210,48 222,42 232,40','M300,50 L318,28 L312,196 M292,196 L330,196'].forEach(function(d){ el('path',{d:d},g); }); }],
+  ['Set in a typeface', function(s){ s.innerHTML=''; var t=el('text',{x:70,y:190,'font-family':'cursive','font-size':190,fill:'#2a2a2a'},s); t.textContent='101'; }]
+ ];
+ cases.forEach(function(c){ var f=document.createElement('figure'); f.className='bad'; var s=sized(64); c[1](s); f.appendChild(s); var cap=document.createElement('figcaption'); cap.textContent=c[0]; f.appendChild(cap); h.appendChild(f); }); })();
+</script>
+</body>
+</html>

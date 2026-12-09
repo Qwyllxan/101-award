@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plaque Dictionary</title>
+<style>
+@font-face{font-family:P;src:url("PublicSans.ttf");font-weight:100 900}
+:root{--ink:#0b0b0a}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:P,Helvetica,Arial,sans-serif;color:#fff}
+#q{position:fixed;top:0;left:0;right:0;z-index:2;display:block;width:100%;height:64px;border:0;border-bottom:1px solid var(--ink);background:#fff;
+  font:400 13px/1 P,sans-serif;letter-spacing:.3em;text-transform:uppercase;text-align:center;color:var(--ink);outline:0;border-radius:0}
+#q::placeholder{color:#b9b9b6}
+#n{position:fixed;right:20px;top:26px;z-index:3;font:400 10px/1 P;letter-spacing:.2em;color:#9a9a97;pointer-events:none}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));padding:64px 0 120px}
+.p{padding:30px 22px;text-align:center;font-size:10.5px;line-height:1.55;letter-spacing:.08em;color:#fff;text-shadow:0 0 0 transparent;transition:color .35s,text-shadow .35s;min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.p:hover,.p.hv{color:#cfcfcc;text-shadow:-1px -1px 0 rgba(0,0,0,.10),1px 1px 0 #fff}
+.p i{display:inline-block;height:.8em;background:var(--ink);vertical-align:-.04em;margin:0 .1em}
+.p b{font-weight:700;color:var(--ink);text-shadow:none}
+.p div{overflow-wrap:anywhere}
+</style></head><body>
+<input id="q" type="text" placeholder="type a word" autocomplete="off" spellcheck="false" aria-label="word">
+<div id="n"></div>
+<div id="g"></div>
+<script src="data.js"></script>
+<script>
+const g=document.getElementById('g'),q=document.getElementById('q'),nEl=document.getElementById('n');
+let list=PLAQUES,shown=0,word='';
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function html(p){
+  return '<div class="p">'+p.split('|').map(l=>'<div>'+l.split(' ').map(t=>{
+    if(t[0]==='#')return '<i style="width:'+(0.62*parseInt(t.slice(1))).toFixed(2)+'em"></i>';
+    if(word&&t.replace(/[^A-Z0-9’']/gi,'')===word)return '<b>'+esc(t)+'</b>';
+    return esc(t)}).join(' ')+'</div>').join('')+'</div>';
+}
+function more(){
+  const end=Math.min(shown+300,list.length);let s='';
+  for(let i=shown;i<end;i++)s+=html(list[i]);
+  g.insertAdjacentHTML('beforeend',s);shown=end;
+}
+function run(v){
+  word=v.trim().toUpperCase().replace(/[^A-Z0-9’']/g,'');
+  list=word?PLAQUES.filter(p=>p.split(/[| ]/).some(t=>t.replace(/[^A-Z0-9’']/g,'')===word)):PLAQUES;
+  g.innerHTML='';shown=0;more();
+  nEl.textContent=word?list.length.toLocaleString('en')+' PLAQUES':'';
+  window.scrollTo(0,0);
+}
+q.addEventListener('input',()=>run(q.value));
+addEventListener('scroll',()=>{if(shown<list.length&&innerHeight+scrollY>document.body.scrollHeight-1200)more()});
+const u=new URLSearchParams(location.search);
+if(u.get('q')){q.value=u.get('q');run(q.value)}else run('');
+if(u.get('hover')){const e=g.children[+u.get('hover')];if(e)e.classList.add('hv')}
+</script></body></html>

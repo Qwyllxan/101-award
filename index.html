@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500&display=swap">
+<link rel="stylesheet" href="site.css">
+<title>101 Graduate Design Award</title>
+<style>
+  main { display:grid; grid-template-rows:1fr auto; }
+  .hero { display:grid; place-items:center; padding:5vh 24px 0; margin:0; max-width:none; }
+  .hero img { width:min(62vw, 70vh); height:auto; display:block; }
+  .base { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:0 24px 28px; align-items:end; }
+  .base p { margin:0; max-width:36ch; }
+  .r { text-align:right; justify-self:end; max-width:none; white-space:nowrap; }
+  @media (max-width:820px) { .base { grid-template-columns:1fr; } .r { text-align:left; justify-self:start; white-space:normal; } .hero img { width:80vw; } }
+</style>
+</head>
+<body>
+<nav class="top"><a class="m" href="index.html"><img src="mark.svg" alt="101" width="49" height="34"></a><div class="links"><a href="about.html">About</a><a href="works.html">Works</a></div><span class="est">Graduate Design Award, London, established 2026</span></nav>
+<main>
+  <h1 class="hero"><img src="mark.svg" alt="101 Graduate Design Award" width="282" height="194"></h1>
+  <div class="base">
+    <p>One hundred and one graduate design works.</p>
+    <p class="r small">Laureates announced 4 December 2026, London.</p>
+  </div>
+</main>
+<footer><span>101 Graduate Design Award, London, 2026</span><span><a href="about.html">About</a> · <a href="works.html">Works</a> · <a href="mark.html">The mark</a></span></footer>
+</body>
+</html>
