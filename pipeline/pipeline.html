@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pipeline P-101: the seven stages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  :root { --paper:#fff; --ink:#111; --dim:#8a8a8a; --faint:#d9d9d9; --sans:"Archivo","PingFang SC","Helvetica Neue",Arial,sans-serif; --serif:"Spectral","Songti SC",Georgia,serif; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#fff; --ink:#111; } }
+  :root[data-theme="dark"] { --paper:#fff; --ink:#111; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.45; }
+  .wrap { max-width:1240px; margin:0 auto; padding:40px 24px 60px; }
+  h1 { font-family:var(--serif); font-weight:400; font-size:34px; line-height:1.1; margin:0 0 8px; letter-spacing:-.01em; }
+  .principle { margin:0 0 22px; color:var(--dim); max-width:72ch; }
+  .canvas { border:1px solid var(--faint); position:relative; }
+  svg { width:100%; height:auto; display:block; }
+  #snd { position:absolute; right:12px; bottom:12px; font:inherit; font-size:12px; background:#fff; color:var(--ink); border:1px solid var(--ink); padding:4px 10px; cursor:pointer; }
+  #snd.on { background:var(--ink); color:#fff; }
+  .cols { display:grid; grid-template-columns:repeat(7,1fr); gap:20px; margin-top:28px; }
+  .cols div b { display:block; font-weight:500; margin:8px 0 4px; }
+  .cols div i { font-style:normal; display:inline-block; width:22px; height:22px; border:1px solid var(--ink); text-align:center; line-height:20px; font-size:12px; }
+  .cols div span { color:var(--dim); font-size:13px; display:block; }
+  .g { transition:opacity 1.1s ease, filter 1.4s ease; filter:blur(0); }
+  .dimmed { opacity:.16; filter:blur(1.2px); }
+  .hidden { opacity:0; filter:blur(18px); }
+  .draw { stroke-dasharray:1400; stroke-dashoffset:1400; transition:stroke-dashoffset 1.4s ease .2s; }
+  .drawn { stroke-dashoffset:0; }
+  body.embed .wrap { padding:0; max-width:none; } body.embed h1, body.embed .principle, body.embed .cols, body.embed #snd { display:none; } body.embed .canvas { border:0; }
+  @media (max-width:900px) { .cols { grid-template-columns:repeat(2,1fr); } }
+  @media print { @page { size:A3 landscape; margin:12mm; } .wrap { max-width:none; padding:0; } .canvas { border:0; } #snd { display:none; } }
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("embed");});</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>The seven stages</h1>
+  <p class="principle">Origin, virtual, claim, actual, whole, trace, fold. One work passes through all seven; four gates cut; the fold returns the difference to the rules.</p>
+  <div class="canvas"><button id="snd" type="button">Sound off</button><svg id="fig" viewBox="0 0 1240 720" xmlns="http://www.w3.org/2000/svg" font-family="Archivo, PingFang SC, Arial, sans-serif"></svg></div>
+  <div class="cols">
+    <div><i>0</i><b>Origin</b><span>A sentence found, not invented. At most three origins, each paired with a finished work of the kind; the registry is queried first. Gate 1 picks one.</span></div>
+    <div><i>1</i><b>Virtual</b><span>Three directions exist as pictures, each keeping one thing. None is yet a work. Gate 1 actualises one.</span></div>
+    <div><i>2</i><b>Claim</b><span>Observation, claim, speculation, evidence. The claim must be refutable; the evidence must cite. Gate 2 corrects the core.</span></div>
+    <div><i>3</i><b>Actual</b><span>A library of ninety cards for this work alone, then one page. The first version that holds beside the finished works is frozen. Gate 3.</span></div>
+    <div><i>4</i><b>Whole</b><span>The page is completed. Nothing new is added after the cut.</span></div>
+    <div><i>5</i><b>Trace</b><span>Library, originals, every round, every verdict as spoken. The work is not revisited. Gate 4: right.</span></div>
+    <div><i>6</i><b>Fold</b><span>What the cuts taught returns to the rules as provisional lines. The file ends shorter. The next work repeats under it.</span></div>
+  </div>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; }
+var svg=document.getElementById('fig'); var INK='#111', DIM='#8a8a8a', FAINT='#d9d9d9';
+function group(id){ var g=el('g',{'class':'g', id:id}); svg.appendChild(g); return g; }
+function text(g,x,y,s,size,o){ o=o||{}; var t=el('text',{x:x,y:y,'font-size':size,fill:o.fill||INK,'text-anchor':o.a||'start','font-weight':o.w||400},s); if(o.serif) t.setAttribute('font-family','Spectral, Songti SC, Georgia, serif'); if(o.i) t.setAttribute('font-style','italic'); g.appendChild(t); return t; }
+function rect(g,x,y,w,h,o){ o=o||{}; return g.appendChild(el('rect',{x:x,y:y,width:w,height:h,fill:o.fill||'none',stroke:o.stroke||INK,'stroke-width':o.sw||.8,'stroke-dasharray':o.dash||'none'})); }
+function line(g,x1,y1,x2,y2,o){ o=o||{}; return g.appendChild(el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:o.stroke||INK,'stroke-width':o.sw||.8,'stroke-dasharray':o.dash||'none'})); }
+function arrow(g,pts,label,lx,ly){ var d='M'+pts[0][0]+' '+pts[0][1]; for(var i=1;i<pts.length;i++) d+=' L'+pts[i][0]+' '+pts[i][1]; var p=el('path',{d:d,stroke:INK,'stroke-width':.9,fill:'none','class':'draw'}); g.appendChild(p); var a=pts[pts.length-2], b=pts[pts.length-1]; var ang=Math.atan2(b[1]-a[1],b[0]-a[0]); var hx=b[0]-8*Math.cos(ang), hy=b[1]-8*Math.sin(ang); g.appendChild(el('path',{d:'M'+b[0]+' '+b[1]+' L'+(hx+4*Math.sin(ang))+' '+(hy-4*Math.cos(ang))+' L'+(hx-4*Math.sin(ang))+' '+(hy+4*Math.cos(ang))+' Z',fill:INK})); if(label) text(g,lx,ly,label,12,{a:'middle',serif:true,i:true}); return p; }
+function gate(g,x,y,n){ line(g,x,y-16,x,y+16,{sw:1.4}); text(g,x,y+30,'G'+n,10,{a:'middle',fill:DIM}); }
+
+// 顶栏：七站
+var top=group('top'); var STAGES=['Origin','Virtual','Claim','Actual','Whole','Trace','Fold'];
+STAGES.forEach(function(s,i){ text(top,40+i*140,38,i+'  '+s,12,{fill:DIM}); });
+var counter=text(top,1200,38,'',12,{a:'end',fill:DIM});
+text(top,40,706,'Pipeline P-101 · The Substitution Board · fifteen rounds, 1 to 12 October 2026',11,{fill:DIM});
+
+// 标题卡
+var card=group('card'); var c1=text(card,620,340,'Seven stages. Four cuts. One difference kept.',40,{a:'middle',serif:true});
+
+// ---- 零件，按空间排：上排 站 0、1、2；中排 站 3、4；下排 站 5、6 ----
+// 站 0：登记册 + 三个起点（左上）
+var reg=group('reg'); text(reg,40,80,'registry, queried first · nothing already shown',10,{fill:DIM});
+for(var i=0;i<40;i++) rect(reg,40+(i%20)*9,88+Math.floor(i/20)*9,7,7,{sw:.5,stroke:'#999',fill:(i===7||i===23||i===31)?'#999':'none'});
+var starts=group('starts'); text(starts,40,128,'three starts, each paired with a finished work of the kind',10,{fill:DIM});
+[['the robot marathon rule','change the robot: ten minutes added'],['a tariff clause','withheld'],['a platform notice','withheld']].forEach(function(d,i){ var y=138+i*34; rect(starts,40,y,250,28,{dash:i===0?'none':'3 3'}); text(starts,50,y+12,d[0],11,{w:500}); text(starts,50,y+23,d[1],10,{fill:DIM}); rect(starts,296,y,40,28,{dash:'2 2',sw:.6}); });
+var pick0=group('pick0'); rect(pick0,36,134,304,36,{sw:1.6});
+
+// 站 1：三条方向（上中）
+var dirs=group('dirs'); text(dirs,420,128,'three directions, each one picture, each keeping one thing',10,{fill:DIM});
+[['the substitution board','red number off, green number on, +10 lit'],['a single button','change: locks ten minutes'],['a minute’s silence','full screen, ten minutes']].forEach(function(d,i){ var y=138+i*34; rect(dirs,420,y,260,28,{dash:i===0?'none':'3 3'}); text(dirs,430,y+12,d[0],11,{w:500}); text(dirs,430,y+23,d[1],10,{fill:DIM}); });
+var pick1=group('pick1'); rect(pick1,416,134,268,36,{sw:1.6});
+var dirsRec=group('dirsrec'); text(dirsRec,420,96,'seven rounds here · argued: refused · pictured: passed',10,{fill:DIM});
+[false,false,true,false,false,false,true].forEach(function(ok,i){ var x=428+i*18,y=112; if(ok) dirsRec.appendChild(el('circle',{cx:x,cy:y,r:4.5,fill:INK})); else { dirsRec.appendChild(el('circle',{cx:x,cy:y,r:4.5,fill:'none',stroke:INK,'stroke-width':.8})); line(dirsRec,x-3,y-3,x+3,y+3); line(dirsRec,x+3,y-3,x-3,y+3); } });
+
+// 站 2：四句（右上）
+var four=group('four'); text(four,780,80,'four sentences · an English statement',10,{fill:DIM});
+rect(four,780,88,420,150);
+[['observation','the touchline board; a rider reassigned, a call transferred'],['claim','every unannounced substitution has a cost nobody books'],['speculation','hold the board up at each one; minutes accrue to the replaced'],['evidence','the race rule, 4 March 2025; a referee’s board']].forEach(function(d,i){ var y=110+i*32; text(four,792,y,d[0],10,{fill:DIM}); text(four,792,y+14,d[1],11); });
+var fourFix=group('fourfix'); rect(fourFix,776,170,428,34,{sw:1.4}); text(fourFix,780,252,'corrected at Gate 2: the minutes go to the one replaced, not the viewer',10,{fill:DIM});
+
+// 站 3：库 + 页（中左、中）
+var lib=group('lib'); text(lib,40,290,'the work’s own library · 90 cards · object, originals, works of the kind, mechanisms',10,{fill:DIM});
+for(var j=0;j<6;j++) for(var i=0;i<15;i++) rect(lib,40+i*20,300+j*18,16,14,{sw:.6,stroke:'#888'});
+var page=group('page'); rect(page,420,270,300,170,{fill:INK,stroke:INK}); text(page,495,368,'7',66,{a:'middle',fill:'#e8241c',w:700}); text(page,590,368,'12',66,{a:'middle',fill:'#2bd14b',w:700}); text(page,680,368,'+10',30,{a:'middle',fill:'#f2c200',w:700});
+text(page,420,458,'the page · version 1',10,{fill:DIM});
+var pageX=group('pagex'); text(pageX,420,476,'versions 2 to 5 added detail and were worse · version 1 restored',10,{fill:DIM});
+[2,3,4,5].forEach(function(v,i){ var x=560+i*34; rect(pageX,x,466,26,14,{sw:.6}); line(pageX,x,466,x+26,480,{sw:.6}); line(pageX,x+26,466,x,480,{sw:.6}); });
+var ref=group('ref'); [0,1,2].forEach(function(k){ rect(ref,790+k*8,290-k*8,150,150,{fill:'#fff'}); }); text(ref,806,330,'a finished work of the kind',10); [0,1,2,3,4].forEach(function(k){ line(ref,806,350+k*14,920,350+k*14,{stroke:FAINT}); }); text(ref,790,458,'same size, side by side',10,{fill:DIM});
+
+// 站 4：做全（中右）
+var whole=group('whole'); rect(whole,1000,270,200,170); rect(whole,1012,282,176,100,{fill:INK,stroke:INK}); [0,1,2].forEach(function(k){ line(whole,1012,396+k*12,1188,396+k*12,{stroke:FAINT}); }); text(whole,1000,458,'the finished page · no new device after Gate 3',10,{fill:DIM});
+
+// 站 5：项目页（下中右）
+var proj=group('proj'); rect(proj,780,520,420,150); [['library','90 cards'],['originals','with provenance'],['trajectory','15 rounds, 4 gates'],['verdicts','as spoken']].forEach(function(d,i){ var x=792+i*104; rect(proj,x,532,92,60,{sw:.6}); text(proj,x+6,548,d[0],10,{w:500}); text(proj,x+6,562,d[1],9,{fill:DIM}); });
+text(proj,792,620,'How it got here. The work above is not revisited.',11,{serif:true,i:true}); text(proj,780,686,'the project page',10,{fill:DIM});
+
+// 站 6：学（下左）
+var learn=group('learn'); text(learn,40,520,'rule file',10,{fill:DIM}); text(learn,360,520,'31 → 29 lines',10,{fill:DIM,a:'end'});
+[['G-02 at most three options at a gate','keep'],['a direction is a picture, never an argument  [prov.]','new'],['the protagonist is the unseen person  [prov.]','new'],['explain the device on the page','strike'],['collect all notice originals before making','strike']].forEach(function(r,i){ var y=540+i*19; var m=r[1]==='new'?'+':(r[1]==='strike'?'–':''); text(learn,28,y,m,12,{w:700}); var t=text(learn,40,y,r[0],12); if(r[1]==='strike') line(learn,40,y-4,40+r[0].length*6,y-4,{sw:1}); });
+text(learn,40,650,'trajectory → topics store · method → craft store · the work → experience store',10,{fill:DIM});
+var libHot=group('libhot'); [[3,1],[9,3],[2,4]].forEach(function(c){ rect(libHot,40+c[0]*20,300+c[1]*18,16,14,{fill:INK}); });
+
+// 评审和判决（下中）
+var ev=group('ev'); ev.appendChild(el('circle',{cx:560,cy:590,r:34,fill:'none',stroke:INK,'stroke-width':.9})); text(ev,560,595,'evaluator',11,{a:'middle'});
+var verdict=group('verdict'); rect(verdict,440,640,300,54); var vt=text(verdict,452,662,'',14); var vt2=text(verdict,452,682,'',10,{fill:DIM});
+function sayVerdict(zh,en){ vt.textContent=zh; vt2.textContent=en; }
+
+// 门
+var g1a=group('g1a'); gate(g1a,378,152,1);
+var g1b=group('g1b'); gate(g1b,730,152,1);
+var g2=group('g2'); gate(g2,740,262,2);
+var g3=group('g3'); gate(g3,380,355,3);
+var g4=group('g4'); gate(g4,687,600,4);
+
+// 箭头
+var a0=group('a0'); arrow(a0,[[340,152],[416,152]],'',0,0); text(a0,378,122,'origin — one of three',11,{a:'middle',serif:true,i:true});
+var a1=group('a1'); arrow(a1,[[684,152],[776,152]],'',0,0); text(a1,730,122,'virtual — one is actualised',11,{a:'middle',serif:true,i:true});
+var a2=group('a2'); arrow(a2,[[760,238],[760,250],[740,250],[740,262],[720,262],[720,268]],'',0,0); text(a2,700,262,'claim — refutable, with its evidence',12,{a:'end',serif:true,i:true});
+var a3=group('a3'); arrow(a3,[[340,355],[420,355]],'',0,0); text(a3,380,344,'actual — one page',11,{a:'middle',serif:true,i:true});
+var a3b=group('a3b'); arrow(a3b,[[720,355],[790,355]],'',0,0);
+var a4=group('a4'); arrow(a4,[[940,355],[1000,355]],'',0,0); text(a4,970,344,'whole',11,{a:'middle',serif:true,i:true});
+var a5=group('a5'); arrow(a5,[[1100,440],[1100,480],[990,480],[990,520]],'',0,0); text(a5,1040,496,'trace — how it got here',11,{a:'middle',serif:true,i:true});
+var a6=group('a6'); arrow(a6,[[780,600],[594,600]],'',0,0); text(a6,690,616,'judge — the cut, as spoken',11,{a:'middle',serif:true,i:true});
+var a7=group('a7'); arrow(a7,[[526,590],[380,590],[380,470]],'',0,0); text(a7,392,470,'fold — the difference returns',11,{a:'start',serif:true,i:true});
+
+var ALL=['reg','starts','pick0','dirs','pick1','dirsrec','four','fourfix','lib','page','pagex','ref','whole','proj','learn','libhot','ev','verdict','g1a','g1b','g2','g3','g4','a0','a1','a2','a3','a3b','a4','a5','a6','a7'];
+var SCENES=[
+ {t:2400,card:true,counter:'',on:[]},
+ {t:4800,counter:'stage 0 · origin · the registry first',on:['reg','starts'],v:['','']},
+ {t:3600,counter:'stage 0 · gate 1 · one of three',on:['reg','starts','pick0','a0','g1a'],v:['“图中的有点感觉”','the one in the picture has something']},
+ {t:4800,counter:'stage 1 · virtual · seven rounds',on:['starts','pick0','dirs','dirsrec'],dim:['reg','a0','g1a'],v:['“不是很有感觉，可能你的说法不大好”','not much feeling; maybe the wording is wrong']},
+ {t:3600,counter:'stage 1 · gate 1 · one is actualised',on:['dirs','pick1','dirsrec','a1','g1b'],dim:['starts','pick0','reg','a0','g1a'],v:['“感觉1”','feeling: 1']},
+ {t:4800,counter:'stage 2 · claim · gate 2',on:['four','fourfix','a2','g2','ev','verdict'],dim:['dirs','pick1','dirsrec','a1','g1b','starts','pick0','reg','a0','g1a'],v:['“有点感觉”','a bit of feeling']},
+ {t:4800,counter:'stage 3 · actual · the library, then one page',on:['lib','page','ref','a3','a3b','g3','ev','verdict'],dim:['four','fourfix','a2','g2','dirs','pick1','dirsrec','a1','g1b','starts','pick0','reg','a0','g1a'],v:['“最初那版，要保留”','the first version; keep it']},
+ {t:3600,counter:'stage 3 · gate 3 · frozen',on:['lib','page','pagex','ref','g3','ev','verdict'],dim:['a3','a3b','four','fourfix','a2','g2','dirs','pick1','dirsrec','a1','g1b','starts','pick0','reg','a0','g1a'],v:['“最初那版，要保留”','versions 2 to 5 worse; 1 restored and frozen']},
+ {t:4200,counter:'stage 4 · whole',on:['page','whole','a4'],dim:['lib','pagex','ref','a3','a3b','g3','four','fourfix','a2','g2','dirs','pick1','dirsrec','a1','g1b','starts','pick0','reg','a0','g1a'],v:['','']},
+ {t:4800,counter:'stage 5 · trace · gate 4',on:['whole','proj','a5','a6','g4','ev','verdict'],dim:['page','lib','pagex','ref','a3','a3b','g3','a4','four','fourfix','a2','g2','dirs','pick1','dirsrec','a1','g1b','starts','pick0','reg','a0','g1a'],v:['“我看完了 感觉是对的”','I have read it. The feeling is right. Push the rest forward too.']},
+ {t:5400,counter:'stage 6 · fold · rule file 31 → 29',on:['ev','learn','libhot','lib','a7'],dim:['proj','a5','a6','g4','whole','page','pagex','ref','a3','a3b','g3','a4','four','fourfix','a2','g2','dirs','pick1','dirsrec','a1','g1b','starts','pick0','reg','a0','g1a','verdict'],v:['','']},
+ {t:9000,counter:'the pipeline · seven stages · four cuts',on:ALL,dim:[],hold:true,v:['“我看完了 感觉是对的”','I have read it. The feeling is right.']}
+];
+function scramble(n){ var GL='░▒▓·∙▪▫─│┼01'; var finalT=n.getAttribute('data-final')||n.textContent; n.setAttribute('data-final',finalT); var steps=14,i=0; var iv=setInterval(function(){ i++; var out=''; for(var j=0;j<finalT.length;j++){ var ch=finalT[j]; if(ch===' '){ out+=' '; continue; } out+=(j<finalT.length*(i/steps))?ch:GL[Math.floor(Math.random()*GL.length)]; } n.textContent=out; if(i>=steps){ n.textContent=finalT; clearInterval(iv); } },70); }
+function setScene(k){ var sc=SCENES[k]; card.setAttribute('class','g '+(sc.card?'':'hidden')); if(sc.card) scramble(c1); counter.textContent=sc.counter; if(sc.v) sayVerdict(sc.v[0],sc.v[1]);
+  ALL.forEach(function(id){ var g=document.getElementById(id); var cls='g '; if(sc.on.indexOf(id)>=0) cls+=''; else if(sc.dim&&sc.dim.indexOf(id)>=0) cls+='dimmed'; else cls+='hidden'; g.setAttribute('class',cls); });
+  ALL.forEach(function(id){ var g=document.getElementById(id); var p=g.querySelector('path.draw'); if(!p) return; if(sc.on.indexOf(id)>=0){ requestAnimationFrame(function(){ p.classList.add('drawn'); }); } else if(!(sc.dim&&sc.dim.indexOf(id)>=0)) p.classList.remove('drawn'); });
+  var m=(sc.counter||'').match(/stage (\d)/); var si=m?parseInt(m[1]):-1; Array.prototype.forEach.call(top.querySelectorAll('text'),function(t,i){ if(i<7) t.setAttribute('fill',(si===i)?INK:DIM); }); }
+var embed=location.search.indexOf('embed')>=0; if(embed) document.body.classList.add('embed');
+var all=embed||location.search.indexOf('all')>=0||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(all){ setScene(SCENES.length-1); card.setAttribute('class','g hidden'); ALL.forEach(function(id){ var p=document.getElementById(id).querySelector('path.draw'); if(p) p.classList.add('drawn'); }); Array.prototype.forEach.call(top.querySelectorAll('text'),function(t,i){ if(i<7) t.setAttribute('fill',INK); }); }
+else {
+  var BEAT=600,k=0,beatN=0,ac=null,master=null,soundOn=false,padOsc=null,subOsc=null,beatBar=0,arpI=0;
+  setScene(0);
+  function tick(){ if(soundOn) playBeat(beatN); beatN++; var bars=SCENES[k].t/BEAT; if(beatN>=bars){ beatN=0; k=(k+1)%SCENES.length; setScene(k); if(soundOn) playHit(); } }
+  setInterval(tick,BEAT);
+  function ensureAudio(){ if(ac) return; ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=.6; master.connect(ac.destination);
+    var delay=ac.createDelay(2); delay.delayTime.value=.45; var fb=ac.createGain(); fb.gain.value=.42; var dw=ac.createGain(); dw.gain.value=.35; delay.connect(fb); fb.connect(delay); delay.connect(dw); dw.connect(master); window.__dl=delay;
+    var lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=700; lp.Q.value=.7; var lfo=ac.createOscillator(); lfo.frequency.value=.07; var lg=ac.createGain(); lg.gain.value=380; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    var pg=ac.createGain(); pg.gain.value=.05; lp.connect(pg); pg.connect(master); pg.connect(delay);
+    padOsc=[]; [0,-7,4].forEach(function(c){ var o=ac.createOscillator(); o.type='sawtooth'; o.detune.value=c; o.frequency.value=110; o.connect(lp); o.start(); padOsc.push(o); });
+    var sub=ac.createOscillator(); sub.type='sine'; sub.frequency.value=55; var sg=ac.createGain(); sg.gain.value=.07; sub.connect(sg); sg.connect(master); sub.start(); subOsc=sub; }
+  var CHORDS=[110,98,87.31,130.81], SCALE=[220,261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99];
+  function env(g,t,a,d,peak){ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d); }
+  function playBeat(n){ var t=ac.currentTime; if(n%4===0){ var root=CHORDS[beatBar%CHORDS.length]; padOsc.forEach(function(o){ o.frequency.setTargetAtTime(root,t,.6); }); subOsc.frequency.setTargetAtTime(root/2,t,.6); beatBar++; }
+    [0,.3].forEach(function(off){ var f=SCALE[(arpI*3+(arpI%5))%SCALE.length]; arpI++; var o=ac.createOscillator(); o.type='triangle'; o.frequency.value=f; var g=ac.createGain(); env(g,t+off,.01,.5,.09); o.connect(g); g.connect(master); g.connect(window.__dl); o.start(t+off); o.stop(t+off+.6); }); }
+  function playHit(){ var t=ac.currentTime; var o=ac.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(880,t); o.frequency.linearRampToValueAtTime(1320,t+1.2); var g=ac.createGain(); env(g,t,.4,1.6,.12); o.connect(g); g.connect(master); g.connect(window.__dl); o.start(t); o.stop(t+2.2); }
+  var btn=document.getElementById('snd'); btn.addEventListener('click',function(){ ensureAudio(); if(ac.state==='suspended') ac.resume(); soundOn=!soundOn; btn.textContent=soundOn?'Sound on':'Sound off'; btn.classList.toggle('on',soundOn); });
+}
+window.addEventListener('beforeprint',function(){ setScene(SCENES.length-1); card.setAttribute('class','g hidden'); });
+})();
+</script>
+</body>
+</html>

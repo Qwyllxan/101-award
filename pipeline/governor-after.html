@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Governor, after the cut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  :root { --paper:#fff; --ink:#111; --dim:#8a8a8a; --faint:#d9d9d9; --sans:"Archivo","PingFang SC","Helvetica Neue",Arial,sans-serif; --serif:"Spectral","Songti SC",Georgia,serif; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#fff; --ink:#111; } }
+  :root[data-theme="dark"] { --paper:#fff; --ink:#111; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.45; }
+  .wrap { max-width:1240px; margin:0 auto; padding:40px 24px 60px; }
+  h1 { font-family:var(--serif); font-weight:400; font-size:34px; line-height:1.1; margin:0 0 8px; letter-spacing:-.01em; }
+  .principle { margin:0 0 22px; color:var(--dim); max-width:72ch; }
+  .canvas { border:1px solid var(--faint); position:relative; }
+  svg { width:100%; height:auto; display:block; }
+  #snd { position:absolute; right:12px; bottom:12px; font:inherit; font-size:12px; background:#fff; color:var(--ink); border:1px solid var(--ink); padding:4px 10px; cursor:pointer; }
+  #snd.on { background:var(--ink); color:#fff; }
+  .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:28px; }
+  .cols div b { display:block; font-weight:500; margin:8px 0 4px; }
+  .cols div span { color:var(--dim); font-size:13px; display:block; }
+  .g { transition:opacity 1.1s ease, filter 1.4s ease; filter:blur(0); }
+  .dimmed { opacity:.16; filter:blur(1.2px); }
+  .hidden { opacity:0; filter:blur(18px); }
+  .draw { stroke-dasharray:1600; stroke-dashoffset:1600; transition:stroke-dashoffset 1.4s ease .2s; }
+  .drawn { stroke-dashoffset:0; }
+  body.embed .wrap { padding:0; max-width:none; } body.embed h1, body.embed .principle, body.embed .cols, body.embed #snd { display:none; } body.embed .canvas { border:0; }
+  @media (max-width:900px) { .cols { grid-template-columns:repeat(2,1fr); } }
+  @media print { @page { size:A3 landscape; margin:12mm; } .wrap { max-width:none; padding:0; } .canvas { border:0; } #snd { display:none; } }
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("embed");});</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Governor, after the cut</h1>
+  <p class="principle">The same system with the sessions folded into one. One mouth, one truth, seven agent definitions instead of seven open conversations, thirteen skills, and a sentence that travels two hops.</p>
+  <div class="canvas"><button id="snd" type="button">Sound off</button><svg id="fig" viewBox="0 0 1240 720" xmlns="http://www.w3.org/2000/svg" font-family="Archivo, PingFang SC, Arial, sans-serif"></svg></div>
+  <div class="cols">
+    <div><b>One mouth</b><span>Only the Governor speaks to the user. Everything else writes files and reports back.</span></div>
+    <div><b>One truth</b><span>The four world files are the record. The old files of record are folded in or generated from the log.</span></div>
+    <div><b>Seven definitions, thirteen skills</b><span>builder, researcher, topic, stills, craft, verifier, reframer: files, not conversations. Each starts fresh and reads the world first. Agents cannot open agents; every dispatch passes the Governor.</span></div>
+    <div><b>Two hops</b><span>The user says it to the Governor; the Governor logs it. The keeper folds the log into the state at the next start.</span></div>
+  </div>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; }
+var svg=document.getElementById('fig'); var INK='#111', DIM='#8a8a8a', FAINT='#d9d9d9';
+function group(id){ var g=el('g',{'class':'g', id:id}); svg.appendChild(g); return g; }
+function text(g,x,y,s,size,o){ o=o||{}; var t=el('text',{x:x,y:y,'font-size':size,fill:o.fill||INK,'text-anchor':o.a||'start','font-weight':o.w||400},s); if(o.serif) t.setAttribute('font-family','Spectral, Songti SC, Georgia, serif'); if(o.i) t.setAttribute('font-style','italic'); g.appendChild(t); return t; }
+function rect(g,x,y,w,h,o){ o=o||{}; return g.appendChild(el('rect',{x:x,y:y,width:w,height:h,fill:o.fill||'none',stroke:o.stroke||INK,'stroke-width':o.sw||.8,'stroke-dasharray':o.dash||'none'})); }
+function line(g,x1,y1,x2,y2,o){ o=o||{}; return g.appendChild(el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:o.stroke||INK,'stroke-width':o.sw||.8,'stroke-dasharray':o.dash||'none'})); }
+function circle(g,x,y,r,o){ o=o||{}; return g.appendChild(el('circle',{cx:x,cy:y,r:r,fill:o.fill||'none',stroke:o.stroke||INK,'stroke-width':o.sw||.9})); }
+function arrow(g,pts,label,lx,ly,o){ o=o||{}; var d='M'+pts[0][0]+' '+pts[0][1]; for(var i=1;i<pts.length;i++) d+=' L'+pts[i][0]+' '+pts[i][1]; var p=el('path',{d:d,stroke:INK,'stroke-width':o.sw||.9,fill:'none','class':'draw'}); if(o.dash) p.setAttribute('stroke-dasharray',o.dash); g.appendChild(p); var a=pts[pts.length-2], b=pts[pts.length-1]; var ang=Math.atan2(b[1]-a[1],b[0]-a[0]); var hx=b[0]-8*Math.cos(ang), hy=b[1]-8*Math.sin(ang); g.appendChild(el('path',{d:'M'+b[0]+' '+b[1]+' L'+(hx+4*Math.sin(ang))+' '+(hy-4*Math.cos(ang))+' L'+(hx-4*Math.sin(ang))+' '+(hy+4*Math.cos(ang))+' Z',fill:INK})); if(label) text(g,lx,ly,label,12,{a:o.la||'middle',serif:true,i:true}); return p; }
+
+var top=group('top'); var STEPS=['user','governor','truth','agents','workers','works','stores · skills','one sentence'];
+STEPS.forEach(function(s,i){ text(top,40+i*140,38,i+'  '+s,12,{fill:DIM}); });
+var counter=text(top,1200,58,'',12,{a:'end',fill:DIM});
+text(top,40,706,'Governor · after the cut · one session, seven agent definitions, four world files · plan of 18 October 2026',11,{fill:DIM});
+
+var card=group('card'); var c1=text(card,620,340,'One mouth. One truth. Agents as files.',40,{a:'middle',serif:true});
+
+// 0 用户
+var user=group('user'); circle(user,110,130,30,{sw:1.4}); text(user,110,135,'user',12,{a:'middle',w:500}); text(user,110,176,'one person · one page to look at',10,{a:'middle',fill:DIM});
+
+// 1 Governor
+var gov=group('gov'); rect(gov,300,92,300,76,{sw:1.6}); text(gov,316,118,'Governor',16,{w:500,serif:true}); text(gov,316,138,'the one session · reads the world, picks a mode, dispatches, logs, keeps the state',10,{fill:DIM}); text(gov,316,152,'modes: BUILD · VERIFY · REFRAME · ASK',10,{fill:DIM});
+var mouth=group('mouth'); arrow(mouth,[[300,130],[150,130]],'',0,0,{sw:1.3}); arrow(mouth,[[140,118],[300,118]],'',0,0,{sw:1.3}); text(mouth,225,104,'the only mouth',11,{a:'middle',serif:true,i:true});
+var pageG=group('pageg'); rect(pageG,40,560,160,110,{sw:1.1}); text(pageG,52,580,'cockpit page',11,{w:500}); [['north star',''],['now',''],['needs your judgment','1'],['three works','5 · 6 · 5']].forEach(function(r,i){ text(pageG,52,600+i*16,r[0],9,{fill:DIM}); text(pageG,188,600+i*16,r[1],9,{fill:DIM,a:'end'}); }); arrow(pageG,[[110,200],[110,560]],'',0,0,{dash:'2 3',sw:.6}); text(pageG,110,544,'generated from the world files',9,{a:'middle',fill:DIM});
+
+// 2 真相：四个文件
+var truth=group('truth'); text(truth,300,250,'the record · four files · nothing else holds state',10,{fill:DIM});
+[['north star','only the user writes'],['current state','only the keeper writes, at each start'],['log','append only · decisions, evidence, taste, hunches, asks'],['decision queue','seven fields · the only place a question waits']].forEach(function(f,i){ var y=260+i*30; rect(truth,300,y,300,24,{sw:1.2}); text(truth,308,y+16,f[0],11,{w:500}); text(truth,592,y+16,f[1],9,{fill:DIM,a:'end'}); });
+var folded=group('folded'); text(folded,300,400,'status page, decision log, taste register, idea register: folded in, or generated from the log',10,{fill:DIM}); [0,1,2,3].forEach(function(i){ var x=300+i*76; rect(folded,x,408,68,14,{dash:'2 2',stroke:'#aaa'}); line(folded,x,408,x+68,422,{stroke:'#aaa',sw:.6}); });
+var govTruth=group('govtruth'); arrow(govTruth,[[450,168],[450,260]],'',0,0,{sw:1.1}); text(govTruth,462,214,'writes the log · keeps the state',11,{serif:true,i:true});
+
+// 3 七份子代理定义
+var agents=group('agents'); text(agents,660,80,'.claude/agents · seven definitions · all Sonnet · each starts fresh and reads the world first',10,{fill:DIM});
+var AG=[['builder','BUILD','one work, one stage; edits the task table'],['researcher','BUILD','builds or extends a library'],['topic','BUILD','origins and directions'],['stills','BUILD','Codex images from a reference board'],['craft','VERIFY','bans list and technique table against a page'],['verifier','VERIFY','fresh context: is the claim held?'],['reframer','REFRAME','two or three other frames into the queue']];
+AG.forEach(function(a,i){ var x=660+(i%4)*145, y=92+Math.floor(i/4)*64; if(i===4) x=660; rect(agents,x,y,132,52,{dash:'none'}); text(agents,x+8,y+16,a[0],11,{w:500}); text(agents,x+8,y+29,a[1],9,{fill:DIM}); var w=a[2].split(' '),l1='',l2=''; w.forEach(function(t){ if((l1+t).length<24&&!l2) l1+=t+' '; else l2+=t+' '; }); text(agents,x+8,y+41,l1.trim(),8.5,{fill:DIM}); text(agents,x+8,y+50,l2.trim(),8.5,{fill:DIM}); });
+var dispatch=group('dispatch'); arrow(dispatch,[[600,130],[660,130]],'',0,0,{sw:1.1}); text(dispatch,630,116,'dispatch',10,{a:'middle',serif:true,i:true}); arrow(dispatch,[[660,146],[600,146]],'',0,0,{dash:'3 3'}); text(dispatch,630,162,'report',10,{a:'middle',serif:true,i:true});
+text(dispatch,660,230,'agents cannot open agents · every dispatch passes the Governor · one stage per run',10,{fill:DIM});
+
+// 4 做活的
+var workers=group('workers'); text(workers,660,470,'under the agents',10,{fill:DIM}); rect(workers,660,480,120,30,{sw:1.1}); text(workers,720,499,'Codex',12,{a:'middle',w:500}); text(workers,790,499,'images only, called by stills · targets, never the work',10,{fill:DIM});
+text(workers,660,530,'no other runtime · no SDK, no timers, no second framework · everything inside Claude Code and the folder',10,{fill:DIM});
+
+// 5 作品
+var works=group('works'); text(works,660,570,'works · unchanged · one task table each',10,{fill:DIM});
+[['Column Five','5 of 10'],['Still a Telephone Box','6 of 11'],['Thirty Nights','5 of 11'],['two held out','sealed']].forEach(function(w,i){ var x=660+(i%2)*280, y=580+Math.floor(i/2)*40; rect(works,x,y,260,32,{dash:w[1]==='sealed'?'3 3':'none'}); text(works,x+8,y+14,w[0],11,{w:500}); text(works,x+8,y+26,w[1],9,{fill:DIM}); });
+var buildArrow=group('buildarrow'); arrow(buildArrow,[[726,144],[726,440],[700,440],[700,580]],'',0,0,{dash:'2 3',sw:.7}); text(buildArrow,740,436,'builder writes the work; verifier reads it',10,{serif:true,i:true});
+
+// 6 库和技能
+var stores=group('stores'); text(stores,300,470,'stores · unchanged · five · each README opens with a hand-over sheet',10,{fill:DIM});
+['experience · 79 works · 80 pairings','topics · 545 registered · 83 good','techniques · 477','taste · 74 · 14 motion groups','stills · targets and words'].forEach(function(s,i){ var y=480+i*18; rect(stores,300,y,300,14,{sw:.6}); text(stores,306,y+10,s,9,{fill:DIM}); });
+var skills=group('skills'); text(skills,300,590,'skills · nineteen to thirteen',10,{fill:DIM});
+text(skills,300,606,'governor  (keeper + escalate + modes)',9,{w:500}); text(skills,300,620,'cite-and-define · critic-loop · deliver-to-user · independent-review',9,{fill:DIM}); text(skills,300,632,'preregistered-experiment · project-skeleton · safe-environment-change',9,{fill:DIM}); text(skills,300,644,'design-taste-frontend · emil-design-eng · impeccable · web-design-guidelines · humanizer',9,{fill:DIM});
+text(skills,300,664,'gone: world-verify, world-reframe, subagent-brief (now agent files);',9,{fill:DIM}); text(skills,300,676,'multi-session-handoff, panel (no sessions left to hand between)',9,{fill:DIM});
+
+// 7 一句话走的路
+var path=group('path'); arrow(path,[[140,140],[300,140]],'',0,0,{sw:1.4}); text(path,220,160,'1  said to the Governor',11,{a:'middle',serif:true,i:true}); arrow(path,[[430,168],[430,318]],'',0,0,{sw:1.4}); text(path,442,300,'2  one log row · folded into the state at the next start',11,{serif:true,i:true});
+
+var ALL=['user','gov','mouth','pageg','truth','folded','govtruth','agents','dispatch','workers','works','buildarrow','stores','skills','path'];
+var SCENES=[
+ {t:2400,card:true,counter:'',on:[]},
+ {t:3600,counter:'0 · the user · one person, one page',on:['user','pageg'],dim:[]},
+ {t:5400,counter:'1 · governor · the one session, the only mouth',on:['user','gov','mouth'],dim:['pageg']},
+ {t:5400,counter:'2 · truth · four files, nothing else holds state',on:['gov','truth','govtruth','folded'],dim:['user','mouth','pageg']},
+ {t:6000,counter:'3 · agents · seven definitions, all Sonnet, files not conversations',on:['gov','agents','dispatch'],dim:['truth','govtruth','folded','user','mouth','pageg']},
+ {t:4200,counter:'4 · workers · Codex under stills, nothing else',on:['agents','workers'],dim:['gov','dispatch','truth','govtruth','folded','user','mouth','pageg']},
+ {t:5400,counter:'5 · works · unchanged, one task table each',on:['agents','works','buildarrow'],dim:['workers','gov','dispatch','truth','govtruth','folded','user','mouth','pageg']},
+ {t:5400,counter:'6 · stores and skills · five stores kept, nineteen skills to thirteen',on:['stores','skills'],dim:['agents','works','buildarrow','workers','gov','dispatch','truth','govtruth','folded','user','mouth','pageg']},
+ {t:6000,counter:'7 · one sentence · two hops',on:['user','gov','truth','path'],dim:['stores','skills','agents','works','buildarrow','workers','dispatch','govtruth','folded','mouth','pageg']},
+ {t:9000,counter:'1 session · 4 files of record · 7 agent files · 13 skills · 5 stores · 3 works',on:ALL.filter(function(x){return x!=='path';}),dim:['path'],hold:true}
+];
+function scramble(n){ var GL='░▒▓·∙▪▫─│┼01'; var finalT=n.getAttribute('data-final')||n.textContent; n.setAttribute('data-final',finalT); var steps=14,i=0; var iv=setInterval(function(){ i++; var out=''; for(var j=0;j<finalT.length;j++){ var ch=finalT[j]; if(ch===' '){ out+=' '; continue; } out+=(j<finalT.length*(i/steps))?ch:GL[Math.floor(Math.random()*GL.length)]; } n.textContent=out; if(i>=steps){ n.textContent=finalT; clearInterval(iv); } },70); }
+function setScene(k){ var sc=SCENES[k]; card.setAttribute('class','g '+(sc.card?'':'hidden')); if(sc.card) scramble(c1); counter.textContent=sc.counter;
+  ALL.forEach(function(id){ var g=document.getElementById(id); var cls='g '; if(sc.on.indexOf(id)>=0) cls+=''; else if(sc.dim&&sc.dim.indexOf(id)>=0) cls+='dimmed'; else cls+='hidden'; g.setAttribute('class',cls); });
+  ALL.forEach(function(id){ var g=document.getElementById(id); var ps=g.querySelectorAll('path.draw'); if(!ps.length) return; Array.prototype.forEach.call(ps,function(p){ if(sc.on.indexOf(id)>=0){ requestAnimationFrame(function(){ p.classList.add('drawn'); }); } else if(!(sc.dim&&sc.dim.indexOf(id)>=0)) p.classList.remove('drawn'); }); });
+  var m=(sc.counter||'').match(/^(\d) ·/); var si=m?parseInt(m[1]):-1; Array.prototype.forEach.call(top.querySelectorAll('text'),function(t,i){ if(i<8) t.setAttribute('fill',(si===i)?INK:DIM); }); }
+var embed=location.search.indexOf('embed')>=0; if(embed) document.body.classList.add('embed');
+var all=embed||location.search.indexOf('all')>=0||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(all){ setScene(SCENES.length-1); card.setAttribute('class','g hidden'); ALL.forEach(function(id){ Array.prototype.forEach.call(document.getElementById(id).querySelectorAll('path.draw'),function(p){ p.classList.add('drawn'); }); }); }
+else {
+  var BEAT=600,k=0,beatN=0,ac=null,master=null,soundOn=false,padOsc=null,subOsc=null,beatBar=0,arpI=0;
+  setScene(0);
+  function tick(){ if(soundOn) playBeat(beatN); beatN++; var bars=SCENES[k].t/BEAT; if(beatN>=bars){ beatN=0; k=(k+1)%SCENES.length; setScene(k); if(soundOn) playHit(); } }
+  setInterval(tick,BEAT);
+  function ensureAudio(){ if(ac) return; ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=.6; master.connect(ac.destination);
+    var delay=ac.createDelay(2); delay.delayTime.value=.45; var fb=ac.createGain(); fb.gain.value=.42; var dw=ac.createGain(); dw.gain.value=.35; delay.connect(fb); fb.connect(delay); delay.connect(dw); dw.connect(master); window.__dl=delay;
+    var lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=700; lp.Q.value=.7; var lfo=ac.createOscillator(); lfo.frequency.value=.07; var lg=ac.createGain(); lg.gain.value=380; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    var pg=ac.createGain(); pg.gain.value=.05; lp.connect(pg); pg.connect(master); pg.connect(delay);
+    padOsc=[]; [0,-7,4].forEach(function(c){ var o=ac.createOscillator(); o.type='sawtooth'; o.detune.value=c; o.frequency.value=110; o.connect(lp); o.start(); padOsc.push(o); });
+    var sub=ac.createOscillator(); sub.type='sine'; sub.frequency.value=55; var sg=ac.createGain(); sg.gain.value=.07; sub.connect(sg); sg.connect(master); sub.start(); subOsc=sub; }
+  var CHORDS=[110,130.81,98,146.83], SCALE=[220,261.63,329.63,392,440,523.25,659.25,783.99];
+  function env(g,t,a,d,peak){ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d); }
+  function playBeat(n){ var t=ac.currentTime; if(n%4===0){ var root=CHORDS[beatBar%CHORDS.length]; padOsc.forEach(function(o){ o.frequency.setTargetAtTime(root,t,.6); }); subOsc.frequency.setTargetAtTime(root/2,t,.6); beatBar++; }
+    if(n%2===0){ var f=SCALE[(arpI*3+(arpI%5))%SCALE.length]; arpI++; var o=ac.createOscillator(); o.type='triangle'; o.frequency.value=f; var g=ac.createGain(); env(g,t,.01,.7,.09); o.connect(g); g.connect(master); g.connect(window.__dl); o.start(t); o.stop(t+.8); } }
+  function playHit(){ var t=ac.currentTime; var o=ac.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(880,t); o.frequency.linearRampToValueAtTime(1320,t+1.2); var g=ac.createGain(); env(g,t,.4,1.6,.12); o.connect(g); g.connect(master); g.connect(window.__dl); o.start(t); o.stop(t+2.2); }
+  var btn=document.getElementById('snd'); btn.addEventListener('click',function(){ ensureAudio(); if(ac.state==='suspended') ac.resume(); soundOn=!soundOn; btn.textContent=soundOn?'Sound on':'Sound off'; btn.classList.toggle('on',soundOn); });
+}
+window.addEventListener('beforeprint',function(){ setScene(SCENES.length-1); card.setAttribute('class','g hidden'); });
+})();
+</script>
+</body>
+</html>

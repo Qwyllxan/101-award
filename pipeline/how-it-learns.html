@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>How a pipeline learns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  :root { --paper:#fff; --ink:#111; --dim:#8a8a8a; --faint:#d9d9d9; --sans:"Archivo","PingFang SC","Helvetica Neue",Arial,sans-serif; --serif:"Spectral","Songti SC",Georgia,serif; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#fff; --ink:#111; } }
+  :root[data-theme="dark"] { --paper:#fff; --ink:#111; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:16px; line-height:1.5; }
+  .wrap { max-width:1100px; margin:0 auto; padding:48px 24px 60px; }
+  h1 { font-weight:400; font-size:36px; line-height:1.1; margin:0 0 10px; letter-spacing:-.01em; }
+  .principle { margin:0 0 26px; color:var(--dim); max-width:60ch; font-style:italic; }
+  .canvas { position:relative; }
+  svg { width:100%; height:auto; display:block; }
+  #snd { position:absolute; right:0; bottom:0; font-family:var(--sans); font-size:12px; background:#fff; color:var(--ink); border:1px solid var(--ink); padding:4px 10px; cursor:pointer; }
+  #snd.on { background:var(--ink); color:#fff; }
+  .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-top:34px; font-family:var(--sans); font-size:14px; }
+  .cols b { display:block; font-weight:500; margin:0 0 4px; font-family:var(--serif); font-size:17px; }
+  .cols span { color:var(--dim); }
+  .g { transition:opacity 1.3s ease, filter 1.6s ease; filter:blur(0); }
+  .dimmed { opacity:.22; filter:blur(.8px); }
+  .hidden { opacity:0; filter:blur(22px); }
+  .draw { stroke-dasharray:2400; stroke-dashoffset:2400; transition:stroke-dashoffset 2.2s ease .1s; }
+  .drawn { stroke-dashoffset:0; }
+  body.embed .wrap { padding:0; max-width:none; } body.embed h1, body.embed .principle, body.embed .cols, body.embed #snd { display:none; }
+  @media (max-width:820px) { .cols { grid-template-columns:1fr 1fr; } }
+  @media print { @page { size:A3 landscape; margin:14mm; } .wrap { max-width:none; padding:0; } #snd { display:none; } }
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("embed");});</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>How a pipeline learns</h1>
+  <p class="principle">Repetition supplies the procedure. The verdict supplies the difference. The fold returns the difference to the rules, and the next repetition is not the same.</p>
+  <div class="canvas"><button id="snd" type="button">Sound off</button><svg id="fig" viewBox="0 0 1100 540" xmlns="http://www.w3.org/2000/svg" font-family="Spectral, Songti SC, Georgia, serif"></svg></div>
+  <div class="cols">
+    <div><b>Repetition</b><span>A procedure is what can be run again by someone else. The pipeline repeats it as far as it will go: a start, a direction, a claim, a page.</span></div>
+    <div><b>Difference</b><span>At the gate the evaluator cuts. The cut is one sentence. It is not averaged, not scored, not justified; it is recorded as the difference this repetition returned.</span></div>
+    <div><b>Fold</b><span>The difference is folded back into the rules as one line. The rule file loses more than it gains. The library grows by what survived the cut.</span></div>
+    <div><b>Convergence</b><span>Each repetition runs under rules the last one wrote. Rounds fall, rules shorten, the library thickens. What remains at the end is the one thing that could never be written: the sentence at the gate.</span></div>
+  </div>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; }
+var svg=document.getElementById('fig'); var INK='#111', DIM='#8a8a8a', FAINT='#d9d9d9';
+function group(id){ var g=el('g',{'class':'g',id:id}); svg.appendChild(g); return g; }
+function text(g,x,y,s,size,o){ o=o||{}; var t=el('text',{x:x,y:y,'font-size':size,fill:o.fill||INK,'text-anchor':o.a||'start','font-weight':o.w||400},s); if(o.sans) t.setAttribute('font-family','Archivo, PingFang SC, Arial, sans-serif'); if(o.i) t.setAttribute('font-style','italic'); g.appendChild(t); return t; }
+function path(g,d,o){ o=o||{}; return g.appendChild(el('path',{d:d,fill:o.fill||'none',stroke:o.stroke||INK,'stroke-width':o.sw||1,'stroke-dasharray':o.dash||'none','class':o.cls||''})); }
+
+// 顶：四个概念，不是步骤
+var top=group('top'); var WORDS=['Repetition','Difference','Fold','Convergence'];
+WORDS.forEach(function(w,i){ text(top,60+i*250,40,w,15,{fill:DIM}); });
+var counter=text(top,1040,40,'',12,{a:'end',fill:DIM,sans:true});
+
+// 标题卡
+var card=group('card'); var c1=text(card,550,270,'What repeats, and what is kept.',40,{a:'middle'});
+
+// ---- 1 重复：三个同心环，居左中 ----
+var loops=group('loops');
+var CX=300, CY=320;
+[[140,'work 1'],[112,'work 2'],[86,'work 3']].forEach(function(r,i){ path(loops,'M'+(CX+r[0])+' '+CY+' A'+r[0]+' '+r[0]+' 0 1 1 '+(CX-r[0])+' '+CY+' A'+r[0]+' '+r[0]+' 0 1 1 '+(CX+r[0])+' '+CY,{sw:.9,cls:'draw'}); text(loops,CX+r[0]*0.707+8,CY+r[0]*0.707+12,r[1],11,{fill:DIM,sans:true}); });
+text(loops,CX,CY+178,'repetition: the same procedure, run again',13,{a:'middle',i:true});
+var ringMarks=group('ringmarks');
+[[0,'origin'],[90,'the page'],[180,'the fold'],[270,'the gate']].forEach(function(m){ var a=(m[0]-90)*Math.PI/180; var x=CX+140*Math.cos(a), y=CY+140*Math.sin(a); ringMarks.appendChild(el('circle',{cx:x,cy:y,r:4,fill:'#fff',stroke:INK,'stroke-width':1})); var tx=x+(m[0]===90?12:(m[0]===270?-12:0)), ty=y+(m[0]===0?-12:(m[0]===180?20:4)); text(ringMarks,tx,ty,m[1],11,{a:(m[0]===90?'start':(m[0]===270?'end':'middle')),fill:DIM,sans:true}); });
+
+// ---- 2 差异：门上的切口；差异从环上分出去，向上再向右 ----
+var cut=group('cut');
+var gx=CX-140, gy=CY;
+path(cut,'M'+(gx-16)+' '+(gy-30)+' L'+(gx+16)+' '+(gy+30),{sw:1.6});
+text(cut,gx-26,gy+54,'the cut',12,{a:'end',i:true});
+text(cut,gx-26,gy+70,'one sentence, as spoken',11,{a:'end',fill:DIM,sans:true});
+text(cut,gx-26,gy+84,'not averaged · not scored',11,{a:'end',fill:DIM,sans:true});
+var diff=group('diff');
+path(diff,'M'+gx+' '+gy+' C '+(gx-30)+' '+(gy-90)+', '+(gx+40)+' '+(gy-200)+', '+(CX)+' '+(gy-210),{sw:.9,dash:'3 3',cls:'draw'});
+text(diff,CX-30,gy-222,'difference',12,{a:'end',i:true});
+text(diff,CX-30,gy-236,'what this repetition returned',11,{a:'end',fill:DIM,sans:true});
+
+// ---- 3 褶子：差异折回，落到规矩上 ----
+var fold=group('fold');
+var FX=620, FY=300;
+path(fold,'M'+CX+' '+(gy-210)+' C '+(CX+150)+' '+(gy-214)+', '+(FX-40)+' '+(FY-230)+', '+FX+' '+(FY-120),{sw:.9,dash:'3 3',cls:'draw'});
+path(fold,'M'+FX+' '+(FY-120)+' L'+FX+' '+(FY-62),{sw:.9,cls:'draw'});
+path(fold,'M'+(FX-4)+' '+(FY-68)+' L'+FX+' '+(FY-60)+' L'+(FX+4)+' '+(FY-68),{sw:.9});
+text(fold,FX+10,FY-130,'fold',12,{i:true});
+var rules=group('rules');
+text(rules,FX-70,FY-40,'rules',11,{fill:DIM,sans:true});
+var ruleLines=[]; for(var i=0;i<9;i++){ var ln=path(rules,'M'+(FX-70)+' '+(FY-24+i*12)+' L'+(FX+70)+' '+(FY-24+i*12),{sw:.9}); ruleLines.push(ln); }
+var ruleCount=text(rules,FX+70,FY-40,'',11,{a:'end',fill:DIM,sans:true});
+var rulesShown=9, rulesTarget=9;
+function showRules(n){ rulesTarget=n; }
+setInterval(function(){ if(rulesShown>rulesTarget){ rulesShown--; var l=ruleLines[rulesShown]; l.style.transition='opacity .25s'; l.style.opacity=0; ruleCount.textContent=rulesShown+' lines'; } else if(rulesShown<rulesTarget){ var l2=ruleLines[rulesShown++]; l2.style.opacity=1; ruleCount.textContent=rulesShown+' lines'; } },220);
+ruleLines.forEach(function(l){ l.style.opacity=1; }); ruleCount.textContent='9 lines';
+var lib=group('lib');
+text(lib,FX-70,FY+120,'library',11,{fill:DIM,sans:true});
+var dots=[]; var seed=7; function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
+for(var i=0;i<160;i++){ var d=lib.appendChild(el('circle',{cx:FX-70+rnd()*140,cy:FY+130+rnd()*60,r:1.6,fill:'#fff'})); d.setAttribute('data-y',d.getAttribute('cy')); dots.push(d); }
+var libShown=0, libTarget=0;
+function showLib(n){ libTarget=n; }
+setInterval(function(){ if(libShown<libTarget){ var d=dots[libShown++]; var y=parseFloat(d.getAttribute('data-y')); d.setAttribute('fill',INK); d.setAttribute('cy',y-6); d.style.transition='cy .18s ease-out'; requestAnimationFrame(function(){ d.setAttribute('cy',y); }); } else if(libShown>libTarget){ dots[--libShown].setAttribute('fill','#fff'); } },90);
+text(lib,FX,FY+212,'what survived the cut',11,{a:'middle',fill:DIM,sans:true});
+
+// ---- 4 收敛：轮数曲线 ----
+var conv=group('conv');
+var AX=800, AY=320;
+path(conv,'M'+AX+' '+(AY-150)+' L'+AX+' '+(AY+90)+' L'+(AX+230)+' '+(AY+90),{sw:.8,stroke:DIM});
+text(conv,AX-8,AY-146,'rounds',11,{a:'end',fill:DIM,sans:true});
+text(conv,AX+230,AY+106,'works',11,{a:'end',fill:DIM,sans:true});
+conv.appendChild(el('circle',{cx:AX+22,cy:AY-70,r:4,fill:INK}));
+text(conv,AX+32,AY-74,'15',11,{sans:true});
+text(conv,AX+32,AY-60,'work 1, observed',10,{fill:DIM,sans:true});
+var cvPts=[]; for(var i=1;i<=24;i++){ var tt=i/24; var x=AX+22+tt*193; var y=AY-70+(1-Math.pow(1-tt,1.8))*110+Math.sin(i*1.7)*4; cvPts.push([x,y]); }
+var cvDots=[], cvSegs=[]; var prev=[AX+22,AY-70];
+cvPts.forEach(function(pt){ var sg=path(conv,'M'+prev[0]+' '+prev[1]+' L'+pt[0]+' '+pt[1],{sw:.9,dash:'2 3'}); sg.style.opacity=0; cvSegs.push(sg); var c=conv.appendChild(el('circle',{cx:pt[0],cy:pt[1],r:2.2,fill:'#fff',stroke:INK,'stroke-width':.8})); c.style.opacity=0; cvDots.push(c); prev=pt; });
+var cvShown=0, cvTarget=0; function showCurve(n){ cvTarget=n; }
+setInterval(function(){ if(cvShown<cvTarget){ cvSegs[cvShown].style.opacity=1; cvDots[cvShown].style.opacity=1; cvShown++; } else if(cvShown>cvTarget){ cvShown--; cvSegs[cvShown].style.opacity=0; cvDots[cvShown].style.opacity=0; } },110);
+text(conv,AX+120,AY+72,'not yet verified',11,{a:'middle',fill:DIM,sans:true,i:true});
+path(conv,'M'+AX+' '+(AY+50)+' L'+(AX+230)+' '+(AY+50),{sw:.6,stroke:DIM,dash:'1 3'});
+text(conv,AX+4,AY+46,'8, the limit',10,{fill:DIM,sans:true});
+var convNote=group('convnote');
+text(convNote,AX+115,AY+150,'the residue',13,{a:'middle',i:true});
+text(convNote,AX+115,AY+168,'what remains when everything else repeats:',11,{a:'middle',fill:DIM,sans:true});
+text(convNote,AX+115,AY+183,'the sentence at the gate',11,{a:'middle',fill:DIM,sans:true});
+
+var ALL=['loops','ringmarks','cut','diff','fold','rules','lib','conv','convnote'];
+var SC=[
+ {t:2400,card:true,on:[],rules:9,lib:0,cv:0},
+ {t:4800,counter:'repetition',on:['loops','ringmarks'],rules:9,lib:0,cv:0},
+ {t:4800,counter:'difference',on:['loops','ringmarks','cut','diff'],dim:[],rules:9,lib:0,cv:0},
+ {t:4800,counter:'fold · work 1',on:['cut','diff','fold','rules','lib'],dim:['loops','ringmarks'],rules:7,lib:40,cv:0},
+ {t:3600,counter:'fold · work 2',on:['loops','fold','rules','lib'],dim:['cut','diff','ringmarks'],rules:6,lib:85,cv:0},
+ {t:3600,counter:'fold · work 3',on:['loops','fold','rules','lib'],dim:['cut','diff','ringmarks'],rules:5,lib:125,cv:0},
+ {t:5400,counter:'convergence',on:['conv','convnote','rules','lib'],dim:['loops','ringmarks','cut','diff','fold'],rules:4,lib:160,cv:24},
+ {t:9000,counter:'',on:ALL,dim:[],hold:true,rules:4,lib:160,cv:24}
+];
+function scramble(n){ var GL='░▒▓·∙▪▫─│┼'; var f=n.getAttribute('data-final')||n.textContent; n.setAttribute('data-final',f); var steps=14,i=0; var iv=setInterval(function(){ i++; var out=''; for(var j=0;j<f.length;j++){ var ch=f[j]; if(ch===' '){ out+=' '; continue; } out+=(j<f.length*(i/steps))?ch:GL[Math.floor(Math.random()*GL.length)]; } n.textContent=out; if(i>=steps){ n.textContent=f; clearInterval(iv); } },70); }
+function setScene(k){ var sc=SC[k]; card.setAttribute('class','g '+(sc.card?'':'hidden')); if(sc.card) scramble(c1); counter.textContent=sc.counter; showRules(sc.rules); showLib(sc.lib); showCurve(sc.cv||0);
+  ALL.forEach(function(id){ var g=document.getElementById(id); var cls='g '; if(sc.on.indexOf(id)>=0) cls+=''; else if(sc.dim&&sc.dim.indexOf(id)>=0) cls+='dimmed'; else cls+='hidden'; g.setAttribute('class',cls); });
+  ALL.forEach(function(id){ var g=document.getElementById(id); Array.prototype.forEach.call(g.querySelectorAll('path.draw'),function(p){ if(sc.on.indexOf(id)>=0) requestAnimationFrame(function(){ p.classList.add('drawn'); }); else if(!(sc.dim&&sc.dim.indexOf(id)>=0)) p.classList.remove('drawn'); }); });
+  Array.prototype.forEach.call(top.querySelectorAll('text'),function(t,i){ if(i<4) t.setAttribute('fill',(sc.counter||'').indexOf(WORDS[i].toLowerCase())===0?INK:DIM); }); }
+var embed=location.search.indexOf('embed')>=0; if(embed) document.body.classList.add('embed');
+var all=embed||location.search.indexOf('all')>=0||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(all){ setScene(SC.length-1); dots.forEach(function(d){ d.setAttribute('fill',INK); }); libShown=160; ruleLines.forEach(function(l,i){ l.style.opacity=i<4?1:0; }); rulesShown=4; ruleCount.textContent='4 lines'; cvSegs.forEach(function(g){ g.style.opacity=1; }); cvDots.forEach(function(c){ c.style.opacity=1; }); cvShown=24; card.setAttribute('class','g hidden'); ALL.forEach(function(id){ Array.prototype.forEach.call(document.getElementById(id).querySelectorAll('path.draw'),function(p){ p.classList.add('drawn'); }); }); Array.prototype.forEach.call(top.querySelectorAll('text'),function(t,i){ if(i<4) t.setAttribute('fill',INK); }); }
+else {
+  var BEAT=600,k=0,beatN=0,ac=null,master=null,soundOn=false,padOsc=null,subOsc=null,beatBar=0,arpI=0;
+  setScene(0);
+  function tick(){ if(soundOn) playBeat(beatN); beatN++; var bars=SC[k].t/BEAT; if(beatN>=bars){ beatN=0; k=(k+1)%SC.length; setScene(k); if(soundOn) playHit(); } }
+  setInterval(tick,BEAT);
+  // 变体 1：没有节拍。两路正弦持续音，慢慢拍频；换场一记钟音，带长混响。形而上的那张不要律动。
+  function ensureAudio(){ if(ac) return; ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=.5; master.connect(ac.destination);
+    var delay=ac.createDelay(3); delay.delayTime.value=.9; var fb=ac.createGain(); fb.gain.value=.55; var dw=ac.createGain(); dw.gain.value=.4; delay.connect(fb); fb.connect(delay); delay.connect(dw); dw.connect(master); window.__dl=delay;
+    padOsc=[]; [[220,.05],[221.3,.05],[330,.025]].forEach(function(f){ var o=ac.createOscillator(); o.type='sine'; o.frequency.value=f[0]; var g=ac.createGain(); g.gain.value=f[1]; o.connect(g); g.connect(master); o.start(); padOsc.push(o); });
+    var sub=ac.createOscillator(); sub.type='sine'; sub.frequency.value=55; var sg=ac.createGain(); sg.gain.value=.05; sub.connect(sg); sg.connect(master); sub.start(); subOsc=sub; }
+  function env(g,t,a,d,peak){ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d); }
+  function playBeat(n){ /* 无节拍 */ }
+  function playHit(){ var t=ac.currentTime; // 钟：基音加两个非整数泛音，长衰减
+    [[660,.12,3.2],[1320*1.01,.05,2.4],[2210,.02,1.6]].forEach(function(h){ var o=ac.createOscillator(); o.type='sine'; o.frequency.value=h[0]; var g=ac.createGain(); env(g,t,.01,h[2],h[1]); o.connect(g); g.connect(master); g.connect(window.__dl); o.start(t); o.stop(t+h[2]+.2); });
+    // 底音慢慢换根：A, G, F, C
+    var roots=[220,196,174.6,261.6]; var r=roots[(beatBar++)%roots.length]; padOsc[0].frequency.setTargetAtTime(r,t,2.5); padOsc[1].frequency.setTargetAtTime(r*1.006,t,2.5); padOsc[2].frequency.setTargetAtTime(r*1.5,t,2.5); subOsc.frequency.setTargetAtTime(r/4,t,2.5); }
+  var btn=document.getElementById('snd'); btn.addEventListener('click',function(){ ensureAudio(); if(ac.state==='suspended') ac.resume(); soundOn=!soundOn; btn.textContent=soundOn?'Sound on':'Sound off'; btn.classList.toggle('on',soundOn); });
+}
+window.addEventListener('beforeprint',function(){ setScene(SC.length-1); card.setAttribute('class','g hidden'); });
+})();
+</script>
+</body>
+</html>

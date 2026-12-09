@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500&family=Spectral:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<title>Pipeline</title>
+<style>
+  .lead { padding:48px 0 40px; }
+  .lead p { margin-top:18px; font-size:17px; max-width:58ch; }
+  .film { margin:0 0 48px; }
+  .film video { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--faint); }
+  .film figcaption, .fig figcaption { font-size:12px; color:var(--dim); margin-top:8px; }
+  .fig { margin:0 0 40px; }
+  .fig iframe { width:100%; border:1px solid var(--faint); display:block; background:#fff; }
+  .r16 { aspect-ratio:1240/760; }
+  .r11 { aspect-ratio:1100/600; }
+  .replay { height:1520px; }
+  .serif { font-family:"Spectral",Georgia,serif; }
+  table.rules td { padding:14px 16px 14px 0; }
+  table.rules td.d { color:var(--dim); white-space:nowrap; width:8ch; }
+  table.rules td.q { font-family:"Spectral",Georgia,serif; font-style:italic; font-size:19px; line-height:1.35; width:46%; }
+  .nums { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 24px; }
+  .nums b { display:block; font-weight:400; font-size:clamp(26px,3vw,40px); letter-spacing:-.02em; line-height:1.05; }
+  .nums span { color:var(--dim); font-size:13px; }
+  @media (max-width:820px) { .nums { grid-template-columns:1fr 1fr; } table.rules td.q { width:auto; } table.rules tr { display:grid; } table.rules td { padding:4px 0; border-top:0; } table.rules tr { border-top:1px solid var(--faint); padding:10px 0; } .replay { height:1300px; } }
+</style>
+</head>
+<body>
+<nav class="top"><a class="m" href="index.html"><img src="mark.svg" alt="101" width="49" height="34"></a><div class="links"><a href="about.html">About</a><a href="works.html">Works</a><a href="pipeline.html" class="on">Pipeline</a></div><span class="est">Graduate Design Award, London, established 2026</span></nav>
+<main class="wrap">
+  <div class="lead">
+    <h1>How the hundred and one were made.</h1>
+    <p>Every work on this site was proposed by a system of AI agents and accepted or sent back by one person: me, Chenxiao Zhang. The system is called Pipeline 101. It read the award-winning graduate projects of past years, proposed topics, built a library for each work, made the work and checked it with fresh AI reviewers. Every decision went into a log. This page shows it running.</p>
+  </div>
+
+  <figure class="film">
+    <video src="pipeline/loop.mp4" poster="pipeline/loop.jpg" controls muted playsinline loop preload="metadata"></video>
+    <figcaption>Pipeline 101, the exhibition loop · 3 min 54 s · sound on</figcaption>
+  </figure>
+
+  <section class="sec">
+    <h2>One entry, seven stages</h2>
+    <figure class="fig"><iframe class="r16" src="pipeline/pipeline.html" title="Seven stages, drawn on one work" loading="lazy"></iframe>
+      <figcaption>Fig. 4.1 from the project's publication: one work taken from a start to a finished page, with a check at every gate.</figcaption></figure>
+  </section>
+
+  <section class="sec">
+    <h2>How it learns</h2>
+    <figure class="fig"><iframe class="r11" src="pipeline/how-it-learns.html" title="How a pipeline learns" loading="lazy"></iframe>
+      <figcaption>Repetition supplies the procedure. The verdict supplies the difference. The difference is folded back into the rules.</figcaption></figure>
+  </section>
+
+  <section class="sec">
+    <h2>Who does what</h2>
+    <figure class="fig"><iframe class="r16" src="pipeline/governor-after.html" title="Governor: one session, seven agents" loading="lazy"></iframe>
+      <figcaption>One coordinating session, the governor, dispatches every agent. Only the governor speaks to me.</figcaption></figure>
+  </section>
+
+  <section class="sec">
+    <h2>Every decision</h2>
+    <figure class="fig"><iframe class="replay" src="pipeline/replay.html" title="Pipeline 101, replayed from the log" loading="lazy" scrolling="no"></iframe>
+      <figcaption>The project log, replayed: one tick per entry. Red is what I sent back, in my words. <a href="pipeline/replay.html">Open it on its own page</a>.</figcaption></figure>
+  </section>
+
+  <section class="sec">
+    <h2>Each refusal became a rule</h2>
+    <table class="rules">
+      <tr><td class="d">19 Nov</td><td class="q">“Get rid of the AI look. This is so templated. This screams Claude.”</td><td>Put the real original on the table. Find the printed thing itself, copy it first, then change the content. No adjectives in a brief.</td></tr>
+      <tr><td class="d">23 Nov</td><td class="q">“This bench piece is a pile of shit. Do you have no taste at all?”</td><td>The side-by-side check only finds faults. It never passes a work on taste. If the agent cannot say why a work beats the best one so far, it does not go out.</td></tr>
+      <tr><td class="d">25 Nov</td><td class="q">“Isn’t this just the formula commercial-poster look? Stay away from the usual templates. Too commercial.”</td><td>No designer headline, no centred hero with a dot of red. Copy a real original before laying anything out.</td></tr>
+      <tr><td class="d">29 Nov</td><td class="q">“The taste is still off. Completely ugly, no editing at all, a complete zombie formula.”</td><td>Make the thing itself, finished. No construction drawings, no labels standing in for the object.</td></tr>
+      <tr><td class="d">30 Nov</td><td class="q">“Why has everything turned into a product? So how do the good graduate projects actually do it?”</td><td>Thick, not clever: hundreds of real records run through one method, never a single invented gadget.</td></tr>
+      <tr><td class="d">1 Dec</td><td class="q">“What a junk project. Disgusting, ugly.”</td><td>Text is what the object itself would carry. A blank prop with data labels is a price tag; lay out the printed matter first.</td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>In figures</h2>
+    <div class="nums">
+      <div><b>606</b><span>award-winning projects read</span></div>
+      <div><b>2,907</b><span>reference images</span></div>
+      <div><b>101</b><span>works on the award</span></div>
+      <div><b>606</b><span>log entries</span></div>
+      <div><b>89</b><span>verdicts in my own words</span></div>
+      <div><b>63</b><span>sent back</span></div>
+      <div><b>3,380</b><span>commits</span></div>
+      <div><b>125,125</b><span>files in the project</span></div>
+    </div>
+    <p class="small" style="margin-top:28px">Counted from the project repository on 9 December 2026. Quotations translated from Chinese.</p>
+  </section>
+</main>
+<footer><span>101 Graduate Design Award, London, 2026 · a project by Chenxiao Zhang</span><span><a href="about.html">About</a> · <a href="works.html">Works</a> · <a href="pipeline.html">Pipeline</a> · <a href="mark.html">The mark</a></span></footer>
+</body>
+</html>
